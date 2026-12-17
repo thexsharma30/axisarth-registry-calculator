@@ -34,7 +34,19 @@
           <form id="calcForm" novalidate>
             <div class="field"><label for="area">Plot area <span style="color:#b42318">*</span></label><input id="area" type="number" min="0.01" step="any" placeholder="Enter area in square yards" inputmode="decimal" required /><div class="hint">Area must be greater than zero. Example: 100</div></div>
             <div class="two">
-              <div class="field"><label for="location">Location</label><select id="location"><option value="Parsauli">Parsauli</option><option value="Salempur">Salempur</option></select></div>
+              <div class="field"><label for="location">Project name</label><select id="location">
+                <option value="Shiv Krishna Nagar Parsauli-133">Shiv Krishna Nagar Parsauli-133</option>
+                <option value="Shiv Krishna Nagar Nagwa-248/250">Shiv Krishna Nagar Nagwa-248/250</option>
+                <option value="Shiv Krishna Nagar Phase-03">Shiv Krishna Nagar Phase-03</option>
+                <option value="Salempur-1222B">Salempur-1222B</option>
+                <option value="Atwa-12">Atwa-12</option>
+                <option value="Sachendi-2348">Sachendi-2348</option>
+                <option value="Bidhnu-452">Bidhnu-452</option>
+                <option value="Krishna Nagar Parsauli-136">Krishna Nagar Parsauli-136</option>
+                <option value="Krishna Nagar Phase-02 (163/141)">Krishna Nagar Phase-02 (163/141)</option>
+                <option value="Krishna Nagar Phase-03">Krishna Nagar Phase-03</option>
+                <option value="Maa Kali Yojana-11">Maa Kali Yojana-11</option>
+              </select></div>
               <div class="field"><label for="plot">Plot type</label><select id="plot"><option value="Normal">Normal</option><option value="Corner">Corner</option></select></div>
             </div>
             <div class="field"><label for="buyer">Buyer category</label><select id="buyer"><option value="Male">Male</option><option value="Female">Female</option></select></div>
@@ -44,24 +56,24 @@
         </div>
       </section>
       <section class="card result-card" aria-live="polite">
-        <div class="result-top"><div class="step">02 / Cost summary</div><h2>Registry estimate</h2><p id="resultSubtitle">Your calculated breakdown will appear here.</p><div class="total-label">TOTAL REGISTRY EXPENSES</div><div class="total" id="total">₹ —</div><div class="total-note">Estimated registration-related expenses</div></div>
+        <div class="result-top"><div class="step">02 / Cost summary</div><h2>Registry estimate</h2><p id="resultSubtitle">Your calculated breakdown will appear here.</p><div class="total-label">TOTAL REGISTRY COST</div><div class="total" id="total">₹ —</div><div class="total-note">Estimated registration-related expenses</div></div>
         <div class="result-body">
           <div id="empty" class="empty">Enter your plot details and select <strong>Calculate Registry</strong> to view the government property value, applicable charges and estimated total.</div>
           <div id="breakdown" hidden>
             <p class="section-label">Property valuation</p>
-            <div class="detail-row"><span>Location</span><strong id="rLocation">—</strong></div>
+            <div class="detail-row"><span>Project name</span><strong id="rLocation">—</strong></div>
             <div class="detail-row"><span>Plot type</span><strong id="rPlot">—</strong></div>
             <div class="detail-row"><span>Buyer category</span><strong id="rBuyer">—</strong></div>
             <div class="detail-row"><span>Plot area</span><strong id="rArea">—</strong></div>
             <div class="detail-row"><span>Area in square meters (1 sq. yd. = 0.8361 sq. m.)</span><strong id="rSqm">—</strong></div>
             <div class="detail-row"><span>Circle rate / sq. meter</span><strong id="rRate">—</strong></div>
             <div class="detail-row emphasis"><span>Government property value</span><strong id="rGovt">—</strong></div>
-            <div class="divider"></div><p class="section-label">Registration expenses</p>
+            <div class="divider"></div><p class="section-label">Registry expenses</p>
             <div class="detail-row"><span>Stamp duty (<b id="rStampPct">—</b>)</span><strong id="rStamp">—</strong></div>
             <div class="detail-row"><span>Stamp commission</span><strong id="rCommission">—</strong></div>
             <div class="detail-row"><span>Registration charges (1%)</span><strong id="rRegistration">—</strong></div>
             <div class="detail-row"><span>Other expenses</span><strong id="rOther">—</strong></div>
-            <div class="grand"><div class="detail-row"><span><strong>Total property cost</strong></span><strong id="rGrand">—</strong></div></div>
+            <div class="grand" aria-live="polite"><div class="detail-row"><span><strong>Total registry amount</strong></span><strong id="rRegistryTotal">—</strong></div></div>
             <div class="result-actions"><button class="btn btn-outline" id="print" type="button">▤ &nbsp; PRINT / PDF</button><button class="btn btn-whatsapp" id="share" type="button">↗ &nbsp; WHATSAPP</button></div>
             <p class="fineprint">This is an indicative estimate based on the rates and calculation rules supplied to AXISARTH HOMES. Actual charges may vary based on applicable government rules, valuation, concessions and other fees. Please verify with the relevant Sub-Registrar office before making payment.</p>
           </div>
@@ -72,7 +84,21 @@
   <div class="footer"><strong>AXISARTH HOMES PVT. LTD.</strong> &nbsp;·&nbsp; Property Registry Estimator</div>
   <div class="toast" id="toast" role="status"></div>
 <script>
-  const rates = { Parsauli: { Normal: 4600, Corner: 5060 }, Salempur: { Normal: 4000, Corner: 4400 } };
+  // Project-wise circle rates (₹ per square meter), transcribed from the AXISARTH rate sheet.
+  // Bidhnu-452 corner rate is entered exactly as printed (₹5,390); please verify this figure.
+  const rates = {
+    'Shiv Krishna Nagar Parsauli-133': { Normal: 4600, Corner: 5060 },
+    'Shiv Krishna Nagar Nagwa-248/250': { Normal: 6000, Corner: 6600 },
+    'Shiv Krishna Nagar Phase-03': { Normal: 4600, Corner: 5060 },
+    'Salempur-1222B': { Normal: 4000, Corner: 4400 },
+    'Atwa-12': { Normal: 5250, Corner: 5775 },
+    'Sachendi-2348': { Normal: 15000, Corner: 16500 },
+    'Bidhnu-452': { Normal: 49000, Corner: 5390 },
+    'Krishna Nagar Parsauli-136': { Normal: 4600, Corner: 5060 },
+    'Krishna Nagar Phase-02 (163/141)': { Normal: 4600, Corner: 5060 },
+    'Krishna Nagar Phase-03': { Normal: 4600, Corner: 5060 },
+    'Maa Kali Yojana-11': { Normal: 4600, Corner: 5060 }
+  };
   const money = value => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(value);
   const number = value => new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(value);
   let lastResult = null;
@@ -90,18 +116,18 @@
     const stampDuty=Math.ceil(govtValue*stampRate);
     const commission=300, registration=Math.ceil(govtValue*0.01), other=10000;
     const total=stampDuty+commission+registration+other;
-    lastResult={area,location,plot,buyer,sqm,rate,govtValue,stampRate,stampDuty,commission,registration,other,total,grand:govtValue+total};
+    lastResult={area,location,plot,buyer,sqm,rate,govtValue,stampRate,stampDuty,commission,registration,other,total};
     $('total').textContent=money(total);$('resultSubtitle').textContent=`${number(area)} sq. yd. · ${location} · ${plot} plot`;
     $('rLocation').textContent=location;$('rPlot').textContent=plot;$('rBuyer').textContent=buyer;
     $('rArea').textContent=number(area)+' sq. yd.';$('rSqm').textContent=number(sqm)+' sq. m.';
     $('rRate').textContent=money(rate);$('rGovt').textContent=money(govtValue);
     $('rStampPct').textContent=(stampRate*100).toFixed(0)+'%';$('rStamp').textContent=money(stampDuty);
-    $('rCommission').textContent=money(commission);$('rRegistration').textContent=money(registration);$('rOther').textContent=money(other);$('rGrand').textContent=money(govtValue+total);
+    $('rCommission').textContent=money(commission);$('rRegistration').textContent=money(registration);$('rOther').textContent=money(other);$('rRegistryTotal').textContent=money(total);
     $('empty').hidden=true;$('breakdown').hidden=false;
   }
   function reset(){ $('calcForm').reset();$('error').style.display='none';$('breakdown').hidden=true;$('empty').hidden=false;$('total').textContent='₹ —';$('resultSubtitle').textContent='Your calculated breakdown will appear here.';lastResult=null;$('area').focus(); }
   function share(){if(!lastResult)return;const r=lastResult;const message=[
-    '*AXISARTH HOMES – REGISTRY ESTIMATE*','',`Location: ${r.location}`,`Plot type: ${r.plot}`,`Buyer: ${r.buyer}`,`Plot area: ${number(r.area)} sq. yd.`,`Area: ${number(r.sqm)} sq. m.`,`Circle rate: ${money(r.rate)}/sq. m.`,`Government value: ${money(r.govtValue)}`,'','*REGISTRATION EXPENSES*',`Stamp duty (${r.stampRate*100}%): ${money(r.stampDuty)}`,`Stamp commission: ${money(r.commission)}`,`Registration (1%): ${money(r.registration)}`,`Other expenses: ${money(r.other)}`,`*Total registry expenses: ${money(r.total)}*`,`*Total property cost: ${money(r.grand)}*`,'','Note: Indicative estimate. Verify applicable charges with the relevant Sub-Registrar office.'
+    '*AXISARTH HOMES – REGISTRY ESTIMATE*','',`Project: ${r.location}`,`Plot type: ${r.plot}`,`Buyer: ${r.buyer}`,`Plot area: ${number(r.area)} sq. yd.`,`Area: ${number(r.sqm)} sq. m.`,`Circle rate: ${money(r.rate)}/sq. m.`,`Government value: ${money(r.govtValue)}`,'','*REGISTRY EXPENSES*',`Stamp duty (${r.stampRate*100}%): ${money(r.stampDuty)}`,`Stamp commission: ${money(r.commission)}`,`Registration (1%): ${money(r.registration)}`,`Other expenses: ${money(r.other)}`,`*Total registry cost: ${money(r.total)}*`,'','Note: Indicative estimate. Verify applicable charges with the relevant Sub-Registrar office.'
   ].join('\n');window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener');}
   $('calcForm').addEventListener('submit',calculate);$('reset').addEventListener('click',reset);$('print').addEventListener('click',()=>window.print());$('share').addEventListener('click',share);
 </script>
