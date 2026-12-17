@@ -30,8 +30,6 @@ Then open http://localhost:8000.
 ## Calculation rules retained from supplied Java code
 
 - Square meters = square yards / 0.8361
-- Parsauli: Normal ₹4,600/sq. m.; Corner ₹5,060/sq. m.
-- Salempur: Normal ₹4,000/sq. m.; Corner ₹4,400/sq. m.
 - Government value = ceiling(square meters × circle rate)
 - Stamp duty = 7% for Male; 6% for Female
 - Stamp commission = ₹300
