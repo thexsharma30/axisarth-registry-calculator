@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102b46" />
+  <meta name="description" content="AXISARTH HOMES property registry expense estimator." />
+  <title>AXISARTH HOMES | Registry Calculator</title>
+  <style>
+    :root{--navy:#102b46;--navy2:#173e61;--gold:#c69a4b;--ink:#172638;--muted:#6c7a89;--line:#e5eaf0;--bg:#f3f6fa;--white:#fff;--green:#16764a;--shadow:0 18px 50px rgba(16,43,70,.09)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+    .topbar{background:var(--navy);color:#fff;padding:22px 20px 72px;position:relative;overflow:hidden}.topbar:after{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.09);border-radius:50%;right:-95px;top:-190px;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 70px rgba(255,255,255,.02)}
+    .nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;border:1px solid rgba(255,255,255,.5);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:800;letter-spacing:-1px}.brand-name{font-size:15px;font-weight:800;letter-spacing:1.7px}.brand-sub{font-size:10px;color:#bdcbd8;letter-spacing:2px;margin-top:3px}.nav-pill{font-size:11px;border:1px solid rgba(255,255,255,.22);padding:8px 12px;border-radius:30px;color:#dce7f0;letter-spacing:.8px}
+    .hero{max-width:1120px;margin:27px auto 0;position:relative;z-index:1}.eyebrow{color:#e0bd7d;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(27px,4vw,40px);line-height:1.15;margin:10px 0 9px;letter-spacing:-1.2px}.hero p{margin:0;color:#c3d0dc;font-size:14px;max-width:560px;line-height:1.6}
+    main{max-width:1120px;margin:-42px auto 48px;padding:0 20px;position:relative;z-index:2}.layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(340px,.98fr);gap:22px;align-items:start}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}.card-head{padding:22px 24px 17px;border-bottom:1px solid var(--line)}.step{font-size:10px;color:var(--gold);font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.card h2{font-size:18px;margin:6px 0 4px;letter-spacing:-.3px}.sub{font-size:12px;color:var(--muted);margin:0}.card-body{padding:23px 24px}.field{margin-bottom:19px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:8px;color:#35475a}.field input,.field select{width:100%;height:47px;border:1px solid #dce3eb;border-radius:10px;padding:0 13px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:none;transition:.2s}.field input:focus,.field select:focus{border-color:#7c9bb7;box-shadow:0 0 0 3px rgba(23,62,97,.09)}.field input::placeholder{color:#a5b0bc}.hint{font-size:10px;color:#8b97a4;margin-top:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.actions{display:flex;gap:10px;margin-top:7px}.btn{border:0;border-radius:10px;height:47px;padding:0 17px;font-size:12px;font-weight:800;letter-spacing:.5px;cursor:pointer;transition:.2s}.btn-primary{background:var(--navy);color:#fff;flex:1}.btn-primary:hover{background:var(--navy2);transform:translateY(-1px)}.btn-secondary{background:#f1f4f7;color:#526273}.btn-secondary:hover{background:#e8edf2}.error{display:none;color:#b42318;font-size:12px;margin:12px 0 0}.result-card{position:sticky;top:18px}.result-top{background:linear-gradient(135deg,var(--navy),#1a4568);color:#fff;padding:23px 24px 21px}.result-top .step{color:#e0bd7d}.result-top h2{margin:7px 0 3px;font-size:18px}.result-top p{margin:0;color:#c4d3df;font-size:11px}.total-label{margin-top:22px;color:#c4d3df;font-size:10px;letter-spacing:1.5px;font-weight:700}.total{font-size:34px;font-weight:800;letter-spacing:-1.2px;margin-top:3px}.total-note{font-size:11px;color:#c4d3df;margin-top:2px}.result-body{padding:19px 24px 22px}.section-label{font-size:10px;font-weight:800;letter-spacing:1.3px;color:#8995a2;text-transform:uppercase;margin:0 0 12px}.detail-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #eef1f4;font-size:12px}.detail-row span:first-child{color:#687787}.detail-row strong{font-size:12px;text-align:right;font-weight:700}.detail-row.emphasis strong{color:var(--navy)}.detail-row:last-child{border-bottom:0}.divider{height:1px;background:var(--line);margin:17px 0}.grand{background:#f4f7fa;border-radius:11px;padding:14px;margin-top:15px}.grand .detail-row{padding:3px 0;border:0}.grand strong{font-size:17px;color:var(--green)}.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.result-actions .btn{height:42px}.btn-outline{background:#fff;border:1px solid #dce3eb;color:#34485c}.btn-whatsapp{background:#eaf7ef;color:#147a43}.empty{color:#8491a0;font-size:12px;line-height:1.6;padding:7px 0 2px}.fineprint{font-size:10px;color:#8a96a3;line-height:1.55;margin:15px 0 0}.footer{text-align:center;color:#8b97a4;font-size:10px;padding:0 20px 26px;letter-spacing:.3px}.footer strong{color:#526273}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#183c5c;color:#fff;padding:11px 16px;border-radius:9px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:9}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}.result-card{position:static}main{margin-top:-38px}.topbar{padding-bottom:66px}.hero{margin-top:24px}}
+    @media(max-width:480px){.topbar{padding-left:16px;padding-right:16px}.nav-pill{font-size:9px;padding:7px 9px}.brand-name{font-size:13px}.brand-mark{width:38px;height:38px}main{padding:0 12px}.card-head{padding:19px 18px 15px}.card-body,.result-body{padding:19px 18px}.result-top{padding:21px 18px}.two{gap:10px}.actions .btn{padding:0 12px}.total{font-size:31px}}
+    @media print{body{background:#fff}.topbar{padding:15px 0 22px;background:#fff;color:#102b46}.topbar:after,.nav-pill,.hero p,.card:first-child,.result-actions,.footer,.fineprint{display:none!important}.brand-mark{border-color:#102b46}.brand-sub{color:#607080}.hero{margin:15px auto 0}.hero h1{color:#102b46;font-size:23px}.eyebrow{color:#a47b35}main{margin:10px auto;padding:0;max-width:700px}.layout{display:block}.result-card{position:static;box-shadow:none;border:1px solid #ccd5df}.result-top{background:#f2f5f8;color:#102b46;border-bottom:1px solid #ccd5df}.result-top p,.total-note,.result-top .step{color:#526273}.total-label{color:#526273}.total{color:#102b46}.result-body{padding:15px 22px}.card{box-shadow:none}.footer{display:block!important;padding-top:20px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav">
+      <div class="brand"><div class="brand-mark">A</div><div><div class="brand-name">AXISARTH HOMES</div><div class="brand-sub">PRIVATE LIMITED</div></div></div>
+      <div class="nav-pill">PROPERTY COST ESTIMATOR</div>
+    </div>
+    <div class="hero"><div class="eyebrow">Plan your property registration</div><h1>Registry Cost Calculator</h1><p>Get a clear estimate of your property registration expenses with a simple, transparent cost breakdown.</p></div>
+  </header>
+  <main>
+    <div class="layout">
+      <section class="card">
+        <div class="card-head"><div class="step">01 / Property information</div><h2>Enter plot details</h2><p class="sub">Fill in the details below to calculate your estimated registry cost.</p></div>
+        <div class="card-body">
+          <form id="calcForm" novalidate>
+            <div class="field"><label for="area">Plot area <span style="color:#b42318">*</span></label><input id="area" type="number" min="0.01" step="any" placeholder="Enter area in square yards" inputmode="decimal" required /><div class="hint">Area must be greater than zero. Example: 100</div></div>
+            <div class="two">
+              <div class="field"><label for="location">Location</label><select id="location"><option value="Parsauli">Parsauli</option><option value="Salempur">Salempur</option></select></div>
+              <div class="field"><label for="plot">Plot type</label><select id="plot"><option value="Normal">Normal</option><option value="Corner">Corner</option></select></div>
+            </div>
+            <div class="field"><label for="buyer">Buyer category</label><select id="buyer"><option value="Male">Male</option><option value="Female">Female</option></select></div>
+            <div class="actions"><button class="btn btn-primary" type="submit">CALCULATE REGISTRY &nbsp; →</button><button class="btn btn-secondary" type="button" id="reset">RESET</button></div>
+            <div class="error" id="error" role="alert">Please enter a valid plot area greater than zero.</div>
+          </form>
+        </div>
+      </section>
+      <section class="card result-card" aria-live="polite">
+        <div class="result-top"><div class="step">02 / Cost summary</div><h2>Registry estimate</h2><p id="resultSubtitle">Your calculated breakdown will appear here.</p><div class="total-label">TOTAL REGISTRY EXPENSES</div><div class="total" id="total">₹ —</div><div class="total-note">Estimated registration-related expenses</div></div>
+        <div class="result-body">
+          <div id="empty" class="empty">Enter your plot details and select <strong>Calculate Registry</strong> to view the government property value, applicable charges and estimated total.</div>
+          <div id="breakdown" hidden>
+            <p class="section-label">Property valuation</p>
+            <div class="detail-row"><span>Location</span><strong id="rLocation">—</strong></div>
+            <div class="detail-row"><span>Plot type</span><strong id="rPlot">—</strong></div>
+            <div class="detail-row"><span>Buyer category</span><strong id="rBuyer">—</strong></div>
+            <div class="detail-row"><span>Plot area</span><strong id="rArea">—</strong></div>
+            <div class="detail-row"><span>Area in square meters (1 sq. yd. = 0.8361 sq. m.)</span><strong id="rSqm">—</strong></div>
+            <div class="detail-row"><span>Circle rate / sq. meter</span><strong id="rRate">—</strong></div>
+            <div class="detail-row emphasis"><span>Government property value</span><strong id="rGovt">—</strong></div>
+            <div class="divider"></div><p class="section-label">Registration expenses</p>
+            <div class="detail-row"><span>Stamp duty (<b id="rStampPct">—</b>)</span><strong id="rStamp">—</strong></div>
+            <div class="detail-row"><span>Stamp commission</span><strong id="rCommission">—</strong></div>
+            <div class="detail-row"><span>Registration charges (1%)</span><strong id="rRegistration">—</strong></div>
+            <div class="detail-row"><span>Other expenses</span><strong id="rOther">—</strong></div>
+            <div class="grand"><div class="detail-row"><span><strong>Total property cost</strong></span><strong id="rGrand">—</strong></div></div>
+            <div class="result-actions"><button class="btn btn-outline" id="print" type="button">▤ &nbsp; PRINT / PDF</button><button class="btn btn-whatsapp" id="share" type="button">↗ &nbsp; WHATSAPP</button></div>
+            <p class="fineprint">This is an indicative estimate based on the rates and calculation rules supplied to AXISARTH HOMES. Actual charges may vary based on applicable government rules, valuation, concessions and other fees. Please verify with the relevant Sub-Registrar office before making payment.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div class="footer"><strong>AXISARTH HOMES PVT. LTD.</strong> &nbsp;·&nbsp; Property Registry Estimator</div>
+  <div class="toast" id="toast" role="status"></div>
+<script>
+  const rates = { Parsauli: { Normal: 4600, Corner: 5060 }, Salempur: { Normal: 4000, Corner: 4400 } };
+  const money = value => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(value);
+  const number = value => new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(value);
+  let lastResult = null;
+  const $ = id => document.getElementById(id);
+  function showToast(message){const el=$('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400)}
+  function calculate(event){
+    if(event) event.preventDefault();
+    const area=Number($('area').value);
+    if(!Number.isFinite(area)||area<=0||$('area').value.trim()===''){$('error').style.display='block';$('area').focus();return}
+    $('error').style.display='none';
+    const location=$('location').value, plot=$('plot').value, buyer=$('buyer').value;
+    const sqm=area*0.8361, rate=rates[location][plot];
+    const govtValue=Math.ceil(sqm*rate);
+    const stampRate=buyer==='Male'?0.07:0.06;
+    const stampDuty=Math.ceil(govtValue*stampRate);
+    const commission=300, registration=Math.ceil(govtValue*0.01), other=10000;
+    const total=stampDuty+commission+registration+other;
+    lastResult={area,location,plot,buyer,sqm,rate,govtValue,stampRate,stampDuty,commission,registration,other,total,grand:govtValue+total};
+    $('total').textContent=money(total);$('resultSubtitle').textContent=`${number(area)} sq. yd. · ${location} · ${plot} plot`;
+    $('rLocation').textContent=location;$('rPlot').textContent=plot;$('rBuyer').textContent=buyer;
+    $('rArea').textContent=number(area)+' sq. yd.';$('rSqm').textContent=number(sqm)+' sq. m.';
+    $('rRate').textContent=money(rate);$('rGovt').textContent=money(govtValue);
+    $('rStampPct').textContent=(stampRate*100).toFixed(0)+'%';$('rStamp').textContent=money(stampDuty);
+    $('rCommission').textContent=money(commission);$('rRegistration').textContent=money(registration);$('rOther').textContent=money(other);$('rGrand').textContent=money(govtValue+total);
+    $('empty').hidden=true;$('breakdown').hidden=false;
+  }
+  function reset(){ $('calcForm').reset();$('error').style.display='none';$('breakdown').hidden=true;$('empty').hidden=false;$('total').textContent='₹ —';$('resultSubtitle').textContent='Your calculated breakdown will appear here.';lastResult=null;$('area').focus(); }
+  function share(){if(!lastResult)return;const r=lastResult;const message=[
+    '*AXISARTH HOMES – REGISTRY ESTIMATE*','',`Location: ${r.location}`,`Plot type: ${r.plot}`,`Buyer: ${r.buyer}`,`Plot area: ${number(r.area)} sq. yd.`,`Area: ${number(r.sqm)} sq. m.`,`Circle rate: ${money(r.rate)}/sq. m.`,`Government value: ${money(r.govtValue)}`,'','*REGISTRATION EXPENSES*',`Stamp duty (${r.stampRate*100}%): ${money(r.stampDuty)}`,`Stamp commission: ${money(r.commission)}`,`Registration (1%): ${money(r.registration)}`,`Other expenses: ${money(r.other)}`,`*Total registry expenses: ${money(r.total)}*`,`*Total property cost: ${money(r.grand)}*`,'','Note: Indicative estimate. Verify applicable charges with the relevant Sub-Registrar office.'
+  ].join('\n');window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener');}
+  $('calcForm').addEventListener('submit',calculate);$('reset').addEventListener('click',reset);$('print').addEventListener('click',()=>window.print());$('share').addEventListener('click',share);
+</script>
+</body>
+</html>
